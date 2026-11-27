@@ -2,6 +2,8 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { getItemAsync, setItemAsync, deleteItemAsync } from "expo-secure-store";
 import { createMMKV } from "react-native-mmkv";
 import { DEFAULT_API_URL } from "@/utils/constants";
+import { getActiveWorkspaceId } from "@/utils/workspaceSession";
+import { convertFontWeightToComposeFontWeight } from "expo-router/build/utils/font.js";
 
 const apiStorage = createMMKV({
   id: "api",
@@ -67,6 +69,10 @@ api.interceptors.request.use(
     }
     if (accessToken) {
       config.headers["Authorization"] = `Bearer ${accessToken}`;
+    }
+    const workspaceId = getActiveWorkspaceId();
+    if (workspaceId) {
+      config.headers["X-Workspace-Id"] = workspaceId;
     }
     return config;
   },
