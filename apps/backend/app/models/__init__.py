@@ -6,6 +6,7 @@ from .Workspace import Workspace
 from .WorkspaceMember import WorkspaceMember
 from .Account import Account
 from .Category import Category
+from .Transaction import Transaction
 
 __all__ = [
     "User",
@@ -15,4 +16,5 @@ __all__ = [
     "WorkspaceMember",
     "Account",
     "Category",
+    "Transaction",
 ]
