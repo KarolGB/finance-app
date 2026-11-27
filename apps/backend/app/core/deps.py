@@ -65,7 +65,7 @@ def get_workspace_ctx(
         .scalar()
     )
     if role is None:
-        raise HTTPException(status_code=403, detail="Not A Member Of This Workspace")
+        raise HTTPException(status_code=403, detail="Workspace Not Found")
 
     return WorkspaceContext(workspace_id=x_workspace_id, role=role, user=user)
 
