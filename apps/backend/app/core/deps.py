@@ -54,7 +54,7 @@ class WorkspaceContext:
 
 
 def get_workspace_ctx(
-    db: dbSession, user: userDep, x_workspace_id: UUID = Header(alias="X-Worspace-Id")
+    db: dbSession, user: userDep, x_workspace_id: UUID = Header(alias="X-Workspace-Id")
 ):
     role = (
         db.query(WorkspaceMember.role)
