@@ -7,6 +7,7 @@ from uuid import UUID
 from app.models.Workspace import Workspace
 from app.models.WorkspaceMember import WorkspaceMember
 from .schemas import WorkspaceCreate
+from app.models.Currency import Currency
 
 
 def get_user_workspace_role(db: Session, user_id: UUID, workspace_id: UUID):
@@ -29,9 +30,12 @@ def get_user_workspaces(db: Session, user_id: UUID):
             Workspace.id,
             Workspace.name,
             Workspace.currency,
+            Currency.decimals,
+            Currency.symbol,
             WorkspaceMember.role,
         )
         .join(WorkspaceMember, WorkspaceMember.workspace_id == Workspace.id)
+        .join(Currency, Currency.code == Workspace.currency)
         .where(WorkspaceMember.user_id == user_id)
         .order_by(Workspace.name)
         .all()
